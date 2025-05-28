@@ -7,7 +7,7 @@
 
 function: ``Get(path)``
 
-### Parameters
+**Parameters**
 
 path (string) - the API url path.
 
@@ -16,6 +16,38 @@ path (string) - the API url path.
 ```ts
 let users = await Get("users")
 // returns the content of the api form /api/users
+```
+
+## Post
+
+function: ``Post(path, data)``
+
+**Parameters**
+
+path (string) - the API url path.
+data (object) - the (serializable) data to send to the API
+
+**Example**
+
+```ts
+let data = {
+    delivery_address: "3 rue des coquelicots",
+    price: 29.99,
+    id_user: "3ed75d43-3b01-11f0-bed1-8e3d9a028201",
+    products: [
+        {
+            "reference":"best-shorts-ever",
+            "quantity": 3,
+        },
+        {
+            "reference":"short-de-randonnee-nh500-regular-homme",
+            "quantity": 1,
+        },
+    ]
+}
+
+let req = await Post("orders", data)
+// Creates a new order
 ```
 
 # Products
